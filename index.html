@@ -141,14 +141,14 @@ footer{background:#04291e;color:#cfe3d9;text-align:center;padding:22px 16px;font
     <a href="#videos" data-t="navVideos">الفيديوهات</a>
     <a href="#contact" data-t="navContact">اتصل بنا</a>
   </div>
-  <div class="lang" role="group" hidden aria-label="Language">
+  <div class="lang" role="group" aria-label="Language">
     <button id="l-ar" data-l="ar" aria-pressed="true">ع</button>
     <button id="l-fr" data-l="fr" aria-pressed="false">FR</button>
     <button id="l-en" data-l="en" aria-pressed="false">EN</button>
   </div>
 </nav>
 
-<img class="banner" src="photos/hero.jpg" alt="لاعبو أكاديمية ناسا">
+<img class="banner" id="banner" src="photos/hero.jpg" alt="">
 <header class="hero" id="top">
   <svg class="scene" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
@@ -354,8 +354,8 @@ $('lbp').addEventListener('click',()=>show(cur-1));
 $('lbn').addEventListener('click',()=>show(cur+1));
 $('lb').addEventListener('click',e=>{if(e.target.id==='lb')close()});
 document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur+(lang==='ar'?1:-1));if(e.key==='ArrowRight')show(cur+(lang==='ar'?-1:1))});
-/* الترجمة الفرنسية والإنجليزية جاهزة في T؛ لتفعيلها أزل hidden من شريط اللغات وفعّل السطر التالي */
-// try{const sv=localStorage.getItem('nasa-lang');if(T[sv])lang=sv}catch(e){}
+try{const sv=localStorage.getItem('nasa-lang');if(T[sv])lang=sv}catch(e){}
+if(['ar','fr','en'].includes(location.hash.slice(1)))lang=location.hash.slice(1);
 render();
 }
 </script>
